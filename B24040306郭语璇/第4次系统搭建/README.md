@@ -61,3 +61,8 @@
 PPT 第 5、6 步用 RedisInsight 图形客户端连接。本机是 WSL 无桌面环境，改用
 `redis-cli` 完成同样的连接与读写验证；`redis-cli -a` 会提示密码写在命令行不安全，
 这是客户端的例行警告，不影响连接。
+
+## 补充：开机自启
+实验时用 `systemctl enable --now redis-server` 启动服务，实验完成后已执行
+`sudo systemctl disable redis-server` 取消自启。需要用的时候
+`sudo systemctl start redis-server` 起，`sudo systemctl stop redis-server` 停。

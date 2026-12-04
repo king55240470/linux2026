@@ -54,3 +54,8 @@
 PPT 里第 5 步装 dbeaver-ce 图形客户端，需要 snap 且体积较大，这里用 mysql 命令行
 客户端完成同样的建库、授权、查询验证。若要用图形界面，装完 dbeaver 后新建连接，
 主机 localhost、端口 3306、用户 myuser、密码 111111 即可。
+
+## 补充：开机自启
+安装时 `systemctl enable --now mysql` 是为了当场启动服务，实验结束后已执行
+`sudo systemctl disable mysql`。平时不占内存和启动时间，需要用数据库时
+`sudo systemctl start mysql` 启动，`sudo systemctl stop mysql` 关闭。

@@ -55,3 +55,9 @@
 ## 说明
 本机用 `ssh localhost` 验证登录流程，效果与从物理机连虚拟机一致；
 若要从 Windows 侧连接，直接在 PowerShell 里 `ssh 用户名@172.31.193.149` 即可。
+
+## 补充：开机自启
+安装时执行 `systemctl enable --now ssh` 只是为了让服务当场跑起来、方便截图，
+实验做完后已执行 `sudo systemctl disable ssh ssh.socket` 取消自启，恢复成
+26.04 默认的套接字激活方式。以后需要远程连接时，先 `sudo systemctl start ssh`
+再连即可，平时不必让它常驻。

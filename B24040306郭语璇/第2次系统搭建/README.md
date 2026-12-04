@@ -49,3 +49,8 @@
 PPT 里步骤 3 是在 Windows 浏览器里输入虚拟机 IP 访问，这里用 `curl` 在终端里取回
 同样的响应，便于截图保存；从 Windows 侧用浏览器打开 `http://172.31.193.149`
 效果相同。
+
+## 补充：开机自启
+实验时的 `systemctl enable --now nginx` 已经改回 `sudo systemctl disable nginx`，
+不再随系统启动。需要访问页面时 `sudo systemctl start nginx` 起来，用完
+`sudo systemctl stop nginx` 关掉。
