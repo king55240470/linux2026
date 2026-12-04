@@ -1,0 +1,15 @@
+Linux 课程实验三 —— C 程序设计实验
+测试文件 test.txt
+
+本文件用于验证 mycat 程序能否正确地按行读出并原样显示文本内容。
+下面是几行测试数据：
+
+姓名：郭语璇
+学号：B24040306
+专业：计算机科学与技术
+课程：GNU/Linux 操作系统
+
+The quick brown fox jumps over the lazy dog.
+0123456789
+
+—— 文件结束 ——
