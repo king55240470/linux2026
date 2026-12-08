@@ -1,0 +1,100 @@
+Bash 脚本运行记录
+2026-12-08 21:49:14 +0800
+环境：Ubuntu 24.04 / WSL2
+
+$ bash variables.sh
+child var1=<>
+child var2=<I am a global variable>
+parent var1=<welcome to use local variable>
+parent var2=<I am a global variable>
+
+$ bash quotes.sh
+echo * => alpha.txt beta.txt
+echo "*" => *
+echo $var3 => alpha.txt beta.txt
+echo "$var3" => *
+echo '$var3' => $var3
+command substitution (ls -l)
+total 0
+-rw-r--r-- 1 jingxici jingxici 0 Dec  8 21:49 alpha.txt
+-rw-r--r-- 1 jingxici jingxici 0 Dec  8 21:49 beta.txt
+command from var5 => alpha.txt
+beta.txt
+
+$ bash greeting.sh
+Good evening!
+
+$ bash compare.sh  [stdin: '-2\n8']
+Enter the first integer:
+Enter the second integer:
+-2 is less than 8
+
+$ bash minimum.sh
+-3
+
+$ bash prime.sh 17
+17 is a prime!
+
+$ bash prime.sh 18
+18 is not a prime!
+
+目录样例包含一个赋予执行权限的普通文件、普通文本和一个目录。
+
+$ bash count_executable.sh
+Total of 9 files executable
+
+自动检查
+PASS variables.sh exists
+PASS variables.sh syntax
+PASS quotes.sh exists
+PASS quotes.sh syntax
+PASS greeting.sh exists
+PASS greeting.sh syntax
+PASS compare.sh exists
+PASS compare.sh syntax
+PASS minimum.sh exists
+PASS minimum.sh syntax
+PASS count_executable.sh exists
+PASS count_executable.sh syntax
+PASS prime.sh exists
+PASS prime.sh syntax
+PASS variable demo executes
+PASS shell export inheritance
+PASS quoting demo executes
+PASS quoting echo * => alpha.txt beta.txt
+PASS quoting echo "*" => *
+PASS quoting echo $var3 => alpha.txt beta.txt
+PASS quoting echo "$var3" => *
+PASS quoting echo '$var3' => $var3
+PASS quoting command from var5 => alpha.txt
+PASS live system time
+PASS live greeting
+PASS time boundary 00
+PASS time boundary 01
+PASS time boundary 11
+PASS time boundary 12
+PASS time boundary 17
+PASS time boundary 18
+PASS time boundary 23
+PASS 8 is greater than -2
+PASS exact comparison 8 is greater than -2
+PASS -2 is less than 8
+PASS exact comparison -2 is less than 8
+PASS 7 is equal to 7
+PASS exact comparison 7 is equal to 7
+PASS invalid comparison input
+PASS minimum of supplied sample
+PASS minimum above 10000
+PASS invalid minimum input
+PASS empty executable count
+PASS only executable regular files
+PASS prime 1
+PASS prime 2
+PASS prime 17
+PASS prime 18
+PASS prime 0
+PASS prime -7
+PASS prime 0101
+PASS prime 49
+PASS out of range prime input
+53 checks passed

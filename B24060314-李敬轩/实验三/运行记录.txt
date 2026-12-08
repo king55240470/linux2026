@@ -1,0 +1,76 @@
+C 程序运行记录
+2026-12-08 21:49:14 +0800
+环境：Ubuntu 24.04 / WSL2
+
+$ make
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c show_text.c -o show_text.o
+gcc  -o show_text show_text.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c list_files.c -o list_files.o
+gcc  -o list_files list_files.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c change_dir.c -o change_dir.o
+gcc  -o change_dir change_dir.o 
+
+$ ./show_text 'sample file.txt'
+hello world
+
+$ ./list_files
+change_dir.c
+list_files
+show_text
+.hidden
+list_files.o
+show_text.o
+show_text.c
+list_files.c
+sub dir
+change_dir.o
+change_dir
+Makefile
+sample file.txt
+
+$ ./change_dir 'sub dir'
+Before: /tmp/linux-lab-record-kynqdavg
+After: /tmp/linux-lab-record-kynqdavg/sub dir
+
+$ make clean
+rm -f show_text.o list_files.o change_dir.o
+
+自动检查
+PASS Lab 3 Makefile exists
+PASS make builds all targets
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c show_text.c -o show_text.o
+gcc  -o show_text show_text.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c list_files.c -o list_files.o
+gcc  -o list_files list_files.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c change_dir.c -o change_dir.o
+gcc  -o change_dir change_dir.o
+PASS show_text compiles before linking
+PASS show_text has object and executable
+PASS list_files compiles before linking
+PASS list_files has object and executable
+PASS change_dir compiles before linking
+PASS change_dir has object and executable
+PASS file output preserves final line
+PASS empty file
+PASS missing file
+PASS read error on directory
+PASS list directory
+PASS visible, hidden and subdirectory entries
+PASS change directory
+PASS check cwd before and after
+PASS missing target directory
+PASS file is not a directory
+PASS parent shell pwd
+PASS parent cwd remains intact
+PASS make clean runs
+rm -f show_text.o list_files.o change_dir.o
+PASS make clean removes all objects
+PASS make rebuilds after clean
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c show_text.c -o show_text.o
+gcc  -o show_text show_text.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c list_files.c -o list_files.o
+gcc  -o list_files list_files.o 
+gcc  -std=c11 -Wall -Wextra -Werror -pedantic -O2 -c change_dir.c -o change_dir.o
+gcc  -o change_dir change_dir.o
+PASS all three object files regenerated
+24 checks passed

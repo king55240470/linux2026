@@ -1,0 +1,122 @@
+
+[01 目录操作] 李敬轩  B24060314
+$ pwd
+/home/lab
+$ cd /home/lab
+$ mkdir 0314
+$ cd 0314
+$ mkdir cs
+$ ls
+cs
+$ rmdir cs
+$ ls
+
+
+[02 文件操作] 李敬轩  B24060314
+$ cd /home/lab
+$ touch 李敬轩.txt
+$ ls
+0314
+李敬轩.txt
+$ echo "hello world" > 0314.txt
+$ cat 0314.txt
+hello world
+$ cp 李敬轩.txt 0314_copy.txt
+$ mv 李敬轩.txt 0314_newname.txt
+$ ls
+0314
+0314.txt
+0314_copy.txt
+0314_newname.txt
+
+[03 用户管理] 李敬轩  B24060314
+$ runuser -u lab -- whoami
+lab
+$ whoami
+root
+$ groupadd student
+$ adduser --force-badname --disabled-password --gecos '' NY0314
+Allowing use of questionable username.
+Adding user `NY0314' ...
+Adding new group `NY0314' (1002) ...
+Adding new user `NY0314' (1001) with group `NY0314' ...
+Creating home directory `/home/NY0314' ...
+Copying files from `/etc/skel' ...
+$ usermod -g student NY0314
+$ su NY0314 -s /bin/bash -c cd\ ~\ \&\&\ touch\ NY0314.txt\ \&\&\ ls\ -l\ NY0314.txt\ \&\&\ stat\ -c\ \"%U:%G\"\ NY0314.txt
+-rw-r--r-- 1 NY0314 student 0 Dec  8 13:47 NY0314.txt
+NY0314:student
+
+[04 权限管理] 李敬轩  B24060314
+$ touch demo
+$ chmod 777 demo
+$ ls -l demo
+-rwxrwxrwx 1 lab lab 0 Dec  8 13:47 demo
+mode=777
+$ chmod a-x demo
+$ ls -l demo
+-rw-rw-rw- 1 lab lab 0 Dec  8 13:47 demo
+mode=666
+$ chmod go-w demo
+$ ls -l demo
+-rw-r--r-- 1 lab lab 0 Dec  8 13:47 demo
+mode=644
+$ chmod g+w demo
+$ ls -l demo
+-rw-rw-r-- 1 lab lab 0 Dec  8 13:47 demo
+mode=664
+$ chmod a= demo
+$ ls -l demo
+---------- 1 lab lab 0 Dec  8 13:47 demo
+mode=0
+$ chmod +t demo
+$ ls -l demo
+---------T 1 lab lab 0 Dec  8 13:47 demo
+mode=1000
+$ chmod u+s demo
+$ ls -l demo
+---S-----T 1 lab lab 0 Dec  8 13:47 demo
+mode=5000
+$ chmod u+rx demo
+$ ls -l demo
+-r-s-----T 1 lab lab 0 Dec  8 13:47 demo
+mode=5500
+$ chmod g+rws demo
+$ ls -l demo
+-r-srwS--T 1 lab lab 0 Dec  8 13:47 demo
+mode=7560
+
+[05 压缩、解压和文本查找] 李敬轩  B24060314
+$ mkdir others restored
+$ tar -czvf backup.tar.gz others
+others/
+others/beta.txt
+others/alpha.txt
+$ ls -l backup.tar.gz
+-rw-r--r-- 1 lab lab 181 Dec  8 13:47 backup.tar.gz
+$ tar -xzvf backup.tar.gz -C restored
+others/
+others/beta.txt
+others/alpha.txt
+$ ls -l restored/others
+total 8
+-rw-r--r-- 1 lab lab 6 Dec  8 13:47 alpha.txt
+-rw-r--r-- 1 lab lab 5 Dec  8 13:47 beta.txt
+$ diff -r others restored/others
+archive comparison: identical
+$ cat textfile
+no, I study in njupt.
+this line ends with 00
+this line ends with .00
+I am 25 years old.
+He is 15. It is 16.00
+wy is the short of my name.
+$ grep \^n textfile
+no, I study in njupt.
+$ grep \\.00\$ textfile
+this line ends with .00
+He is 15. It is 16.00
+$ grep 5\\.. textfile
+He is 15. It is 16.00
+$ grep \^\[wy\] textfile
+wy is the short of my name.
