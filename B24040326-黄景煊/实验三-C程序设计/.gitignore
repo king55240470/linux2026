@@ -1,0 +1,6 @@
+# 编译产生的中间文件和可执行文件
+*.o
+*.exe
+mycat
+listfiles
+changedir

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Web 服务器测试页 - 黄景煊</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 48px 56px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            max-width: 640px;
+        }
+        h1 { margin: 0 0 8px; font-size: 30px; }
+        .ok { color: #00e676; font-weight: bold; }
+        table { border-collapse: collapse; margin-top: 24px; width: 100%; }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        th { width: 130px; color: #80cbc4; font-weight: normal; }
+        .badge {
+            display: inline-block; background: #00bfa5; color: #042f2e;
+            padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Nginx Web 服务器 <span class="ok">运行正常</span></h1>
+        <p>如果你能看到这个页面，说明 Nginx HTTP 服务已成功搭建并对外提供访问。</p>
+        <table>
+            <tr><th>姓名</th><td>黄景煊</td></tr>
+            <tr><th>学号</th><td>B24040326</td></tr>
+            <tr><th>服务器类型</th><td>Nginx Web Server</td></tr>
+            <tr><th>监听端口</th><td>80 (HTTP)</td></tr>
+            <tr><th>系统平台</th><td>Ubuntu 26.04 LTS</td></tr>
+        </table>
+        <span class="badge">Linux 服务器搭建实验 &middot; 测试页</span>
+    </div>
+</body>
+</html>
