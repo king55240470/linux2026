@@ -1,0 +1,5 @@
+Linux 文件系统实验三
+====================
+这一行用于测试 prog1 是否能正确显示文本文件内容。
+The quick brown fox jumps over the lazy dog.
+第三行：中文与 English 混排。

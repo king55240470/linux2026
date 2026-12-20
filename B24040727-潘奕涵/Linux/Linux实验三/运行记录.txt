@@ -1,0 +1,38 @@
+gcc -Wall -O2 -c -o prog1.o prog1.c
+gcc -Wall -O2 -o prog1 prog1.o
+gcc -Wall -O2 -c -o prog2.o prog2.c
+gcc -Wall -O2 -o prog2 prog2.o
+gcc -Wall -O2 -c -o prog3.o prog3.c
+gcc -Wall -O2 -o prog3 prog3.o
+Linux 文件系统实验三
+====================
+这一行用于测试 prog1 是否能正确显示文本文件内容。
+The quick brown fox jumps over the lazy dog.
+第三行：中文与 English 混排。.
+prog2.c
+Makefile
+prog2
+prog3
+prog3.c
+sample.txt
+prog3.o
+prog1.c
+prog1.o
+..
+prog1
+prog2.o
+---- 共 13 个目录项 ----
+改变前的工作目录: /home/yihan/lab3
+chdir("/tmp") 之后的工作目录: /tmp
+总用量 92
+-rwxrw-rw- 1 yihan yihan   416 12月  2 16:00 Makefile
+-rwxr-xr-x 1 yihan yihan 17064 12月  2 16:00 prog1
+-rwxrw-rw- 1 yihan yihan   479 12月  2 16:00 prog1.c
+-rw-r--r-- 1 yihan yihan  2608 12月  2 16:00 prog1.o
+-rwxr-xr-x 1 yihan yihan 16928 12月  2 16:00 prog2
+-rwxrw-rw- 1 yihan yihan   468 12月  2 16:00 prog2.c
+-rw-r--r-- 1 yihan yihan  2464 12月  2 16:00 prog2.o
+-rwxr-xr-x 1 yihan yihan 16888 12月  2 16:00 prog3
+-rwxrw-rw- 1 yihan yihan   572 12月  2 16:00 prog3.c
+-rw-r--r-- 1 yihan yihan  2672 12月  2 16:00 prog3.o
+-rwxrw-rw- 1 yihan yihan   204 12月  2 16:00 sample.txt
