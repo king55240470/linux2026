@@ -1,0 +1,19 @@
+$ gcc -Wall -Wextra src/probe.c -o build/probe -I/usr/include/aarch64-linux-gnu -lavformat
+
+$ gcc -Wall -Wextra src/player.c -o build/player -I/usr/include/aarch64-linux-gnu -I/usr/include/SDL2 -D_REENTRANT -lavformat -lavcodec -lavutil -lswscale -lSDL2
+
+$ ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=size=960x540:rate=60 -t 12 -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p build/sample.mp4
+
+$ ./build/probe build/sample.mp4
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'build/sample.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Duration: 00:00:12.00, start: 0.000000, bitrate: 7509 kb/s
+  Stream #0:0[0x1](und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(progressive), 960x540 [SAR 1:1 DAR 16:9], 7506 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264

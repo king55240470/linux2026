@@ -1,0 +1,11 @@
+$ env SDL_RENDER_VSYNC=1 ./build/player build/sample.mp4
+libEGL warning: failed to get driver name for fd -1
+
+libEGL warning: MESA-LOADER: failed to retrieve device information
+
+libEGL warning: failed to get driver name for fd -1
+
+MESA: error: ZINK: failed to choose pdev
+libEGL warning: egl: failed to create dri2 screen
+播放结束
+exit status = 0

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Arial, PingFang SC, sans-serif" fill="#18324d"><rect width="1000" height="360" fill="#f3f7fa"/>
+<text x="34" y="40" font-size="21" text-anchor="start" font-weight="600" fill="#18324d">输入处理 · pp512</text>
+<text x="454" y="40" font-size="15" text-anchor="end" font-weight="400" fill="#18324d">token/s</text>
+<text x="52" y="287" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">0</text>
+<path stroke="#c5d1dc" d="M64 282h395"/>
+<text x="52" y="236" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">25</text>
+<path stroke="#c5d1dc" d="M64 231h395"/>
+<text x="52" y="185" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">50</text>
+<path stroke="#c5d1dc" d="M64 180h395"/>
+<text x="52" y="134" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">75</text>
+<path stroke="#c5d1dc" d="M64 129h395"/>
+<text x="52" y="83" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">100</text>
+<path stroke="#c5d1dc" d="M64 78h395"/>
+<rect x="85" y="189.0168" width="42" height="92.98320000000001" fill="#006f72"/>
+<text x="106" y="180.0168" font-size="16" text-anchor="middle" font-weight="600" fill="#006f72">45.58</text>
+<text x="106" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">8</text>
+<rect x="162" y="149.3796" width="42" height="132.6204" fill="#006f72"/>
+<text x="183" y="140.3796" font-size="16" text-anchor="middle" font-weight="600" fill="#006f72">65.01</text>
+<text x="183" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">16</text>
+<rect x="239" y="136.2624" width="42" height="145.7376" fill="#006f72"/>
+<text x="260" y="127.26240000000001" font-size="16" text-anchor="middle" font-weight="600" fill="#006f72">71.44</text>
+<text x="260" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">20</text>
+<rect x="316" y="112.63920000000002" width="42" height="169.36079999999998" fill="#006f72"/>
+<text x="337" y="103.63920000000002" font-size="16" text-anchor="middle" font-weight="600" fill="#006f72">83.02</text>
+<text x="337" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">32</text>
+<rect x="393" y="105.80519999999999" width="42" height="176.19480000000001" fill="#006f72"/>
+<text x="414" y="96.80519999999999" font-size="16" text-anchor="middle" font-weight="600" fill="#006f72">86.37</text>
+<text x="414" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">40</text>
+<text x="259" y="339" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">线程数</text>
+<text x="526" y="40" font-size="21" text-anchor="start" font-weight="600" fill="#18324d">逐个生成 · tg128</text>
+<text x="946" y="40" font-size="15" text-anchor="end" font-weight="400" fill="#18324d">token/s</text>
+<text x="544" y="287" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">0</text>
+<path stroke="#c5d1dc" d="M556 282h395"/>
+<text x="544" y="236" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">1.5</text>
+<path stroke="#c5d1dc" d="M556 231h395"/>
+<text x="544" y="185" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">3</text>
+<path stroke="#c5d1dc" d="M556 180h395"/>
+<text x="544" y="134" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">4.5</text>
+<path stroke="#c5d1dc" d="M556 129h395"/>
+<text x="544" y="83" font-size="14" text-anchor="end" font-weight="400" fill="#18324d">6</text>
+<path stroke="#c5d1dc" d="M556 78h395"/>
+<rect x="577" y="110.97999999999999" width="42" height="171.02" fill="#a74926"/>
+<text x="598" y="101.97999999999999" font-size="16" text-anchor="middle" font-weight="600" fill="#a74926">5.03</text>
+<text x="598" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">8</text>
+<rect x="654" y="101.46000000000001" width="42" height="180.54" fill="#a74926"/>
+<text x="675" y="92.46000000000001" font-size="16" text-anchor="middle" font-weight="600" fill="#a74926">5.31</text>
+<text x="675" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">16</text>
+<rect x="731" y="99.75999999999999" width="42" height="182.24" fill="#a74926"/>
+<text x="752" y="90.75999999999999" font-size="16" text-anchor="middle" font-weight="600" fill="#a74926">5.36</text>
+<text x="752" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">20</text>
+<rect x="808" y="89.89999999999998" width="42" height="192.10000000000002" fill="#a74926"/>
+<text x="829" y="80.89999999999998" font-size="16" text-anchor="middle" font-weight="600" fill="#a74926">5.65</text>
+<text x="829" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">32</text>
+<rect x="885" y="97.38000000000002" width="42" height="184.61999999999998" fill="#a74926"/>
+<text x="906" y="88.38000000000002" font-size="16" text-anchor="middle" font-weight="600" fill="#a74926">5.43</text>
+<text x="906" y="306" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">40</text>
+<text x="751" y="339" font-size="16" text-anchor="middle" font-weight="400" fill="#18324d">线程数</text>
+</svg>

@@ -1,0 +1,12 @@
+--- 顺序写 1M QD1 (2GB) ---
+  WRITE: bw=118MiB/s (124MB/s), 118MiB/s-118MiB/s (124MB/s-124MB/s), io=2048MiB (2147MB), run=17362-17362msec
+--- 顺序读 1M QD1 (2GB) ---
+   READ: bw=120MiB/s (126MB/s), 120MiB/s-120MiB/s (126MB/s-126MB/s), io=2048MiB (2147MB), run=17029-17029msec
+--- 4K 随机读 QD1 (30s) ---
+   READ: bw=668KiB/s (684kB/s), 668KiB/s-668KiB/s (684kB/s-684kB/s), io=19.6MiB (20.5MB), run=30005-30005msec
+--- 4K 随机写 QD1 (30s) ---
+  WRITE: bw=1094KiB/s (1120kB/s), 1094KiB/s-1094KiB/s (1120kB/s-1120kB/s), io=32.6MiB (34.2MB), run=30490-30490msec
+--- 4K 随机读 QD32 (30s) ---
+   READ: bw=1326KiB/s (1358kB/s), 1326KiB/s-1326KiB/s (1358kB/s-1358kB/s), io=39.1MiB (41.0MB), run=30173-30173msec
+--- 4K 随机写 QD32 (30s) ---
+  WRITE: bw=1139KiB/s (1167kB/s), 1139KiB/s-1139KiB/s (1167kB/s-1167kB/s), io=33.4MiB (35.1MB), run=30054-30054msec
