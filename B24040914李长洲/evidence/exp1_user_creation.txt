@@ -1,0 +1,16 @@
+$ sudo adduser --force-badname --disabled-password --gecos "" NY0914
+允许使用可疑的用户名。
+正在添加用户"NY0914"...
+正在添加新组"NY0914" (1002)...
+正在添加新用户"NY0914" (1001) 到组"NY0914"...
+创建主目录"/home/NY0914"...
+正在从"/etc/skel"复制文件...
+$ sudo usermod -g student NY0914
+--- switch identity with su and create the file in the new home ---
+NY0914@zok-virtual-machine:~$ cd ~ && touch NY0914.txt && ls -l
+总计 0
+-rw-r--r-- 1 NY0914 student 0 12月 25 16:16 NY0914.txt
+--- account and group verification ---
+uid=1001(NY0914) gid=1001(student) 组=1001(student)
+student:x:1001:
+EXPERIMENT1_USER_CREATED
