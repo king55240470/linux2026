@@ -1,4 +1,4 @@
-# 实验二：Shell 程序设计
+# 实验三：Linux 下的 C 语言程序设计
 
 - **姓名**：李长洲
 - **学号**：B24040914
@@ -8,34 +8,31 @@
 
 ## 实验报告
 
-[实验二_Shell程序设计实验报告.pdf](实验二_Shell程序设计实验报告.pdf)（10 页）
+[实验三_C语言程序设计实验报告.pdf](实验三_C语言程序设计实验报告.pdf)（9 页）
 
-报告记录变量作用域、引号与通配符展开、命令替换，以及五个 Shell 程序的源码、核心逻辑、边界测试与总结。
+报告包括三个程序的设计思路、关键接口、完整源代码、Makefile、构建与实测分析。三个程序均以 `-std=c11 -Wall -Wextra -Wpedantic -O2` 编译且无警告。
 
-## 源代码
+## 源代码、样例与构建
 
-五个 Bash 脚本均位于 [exp2](exp2/)，使用纯 Bash 实现并经 `bash -n` 语法检查：
+三个程序各自有独立目录、C 源文件、`Makefile` 及运行所需样例，源码位于 [exp3](exp3/)：
 
-| 脚本 | 功能 |
-| --- | --- |
-| [greeting.sh](exp2/greeting.sh) | 按当前小时输出英文问候；可选 `00`–`23` 小时参数用于验证时段边界 |
-| [compare.sh](exp2/compare.sh) | 从标准输入读取两个整数，判断大于、小于或等于 |
-| [smallest.sh](exp2/smallest.sh) | 用数组、`for` 循环和数值比较求一组整数的最小值 |
-| [count_executable.sh](exp2/count_executable.sh) | 用文件测试和数组统计当前目录下的可执行普通文件 |
-| [is_prime.sh](exp2/is_prime.sh) | 用函数返回状态和试除法判断素数 |
+| 程序 | 核心接口 | 构建与运行 |
+| --- | --- | --- |
+| [readfile](exp3/readfile/) | `fopen`、`fgetc`、`fputc`、`ferror`、`fclose` | `make && ./readfile sample.txt` |
+| [listdir](exp3/listdir/) | `scandir`、`alphasort`、`strcmp`、`free` | `make` 后执行 `(cd ../listdir_demo && ../listdir/listdir)` |
+| [changedir](exp3/changedir/) | `getcwd`、`chdir` | `make && ./changedir demo_target` |
 
-在 Linux 中可先执行 `chmod +x exp2/*.sh`，再按实验报告中的示例运行。
+- [readfile 样例](exp3/readfile/sample.txt) 包含普通文本、中文、空行及不同长度内容，用于核对逐字节原样输出。
+- [listdir_demo](exp3/listdir_demo/) 含普通文件、子目录及隐藏文件，用于核对排序、隐藏项保留及 `.`、`..` 排除。
+- [changedir 的目标目录](exp3/changedir/demo_target/) 用于验证 `chdir` 后进程的当前工作目录发生变化，而父 shell 的目录不变。
+
+每个程序目录均可用 `make clean` 删除生成的 `.o` 和可执行文件；仓库只保留源码、样例和构建文件。
 
 ## 实测记录
 
-- [exp2_tests.txt](evidence/exp2_tests.txt)：五个脚本的语法检查、正常输入、边界值、非法输入和退出状态回归测试。
-- [evidence/screenshots](evidence/screenshots/) 中属于本实验的截图：
-  - [变量作用域](evidence/screenshots/11_exp2_variables_final.png)
-  - [引号、通配符与命令替换](evidence/screenshots/12_exp2_quotes_final.png)
-  - [分时段问候](evidence/screenshots/13_exp2_greeting_final.png)
-  - [整数比较](evidence/screenshots/14_exp2_compare_final.png)
-  - [数组最小值](evidence/screenshots/15_exp2_smallest_final.png)
-  - [可执行文件计数](evidence/screenshots/16_exp2_count_final.png)
-  - [素数判断](evidence/screenshots/17_exp2_prime_final.png)
+- [exp3_tests.txt](evidence/exp3_tests.txt)：三个程序的编译、正常功能、输出字节比较、错误路径、清理及回归测试。
+- [readfile 构建与运行](evidence/screenshots/18_exp3_readfile_final.png)
+- [listdir 构建与运行](evidence/screenshots/19_exp3_listdir_final.png)
+- [changedir 构建与运行](evidence/screenshots/20_exp3_changedir_final.png)
 
-本次提交仅包含实验二的报告、源码、截图与测试记录。
+本次提交仅包含实验三的报告、源代码、样例、截图与测试记录。
