@@ -1,0 +1,89 @@
+
+========== Syntax checks (bash -n) ==========
+SYNTAX OK: greeting.sh
+SYNTAX OK: compare.sh
+SYNTAX OK: smallest.sh
+SYNTAX OK: count_executable.sh
+SYNTAX OK: is_prime.sh
+
+========== greeting.sh: system hour and time-band boundaries ==========
+System clock: 16:20:28
+$ ./greeting.sh             # uses the current hour
+Good afternoon !!
+$ ./greeting.sh 00 -> Good evening !!
+$ ./greeting.sh 01 -> Good morning !!
+$ ./greeting.sh 08 -> Good morning !!
+$ ./greeting.sh 11 -> Good morning !!
+$ ./greeting.sh 12 -> Good afternoon !!
+$ ./greeting.sh 16 -> Good afternoon !!
+$ ./greeting.sh 17 -> Good afternoon !!
+$ ./greeting.sh 18 -> Good evening !!
+$ ./greeting.sh 23 -> Good evening !!
+$ ./greeting.sh 9  -> Good morning !!
+$ ./greeting.sh 24          # invalid-hour check
+Error: hour must be between 00 and 23.
+exit status: 2
+
+========== compare.sh: greater, less, equal, and negative values ==========
+$ printf '%s\n%s\n' | ./compare.sh 8 3
+Enter the first integer:
+Enter the second integer:
+8 is greater than 3
+$ printf '%s\n%s\n' | ./compare.sh 2 9
+Enter the first integer:
+Enter the second integer:
+2 is less than 9
+$ printf '%s\n%s\n' | ./compare.sh 7 7
+Enter the first integer:
+Enter the second integer:
+7 is equal to 7
+$ printf '%s\n%s\n' | ./compare.sh -3 -9
+Enter the first integer:
+Enter the second integer:
+-3 is greater than -9
+$ printf "8\\nabc\\n" | ./compare.sh   # invalid-input check
+Enter the first integer:
+Enter the second integer:
+Error: both inputs must be integers.
+exit status: 2
+
+========== smallest.sh: the six handout numbers ==========
+$ ./smallest.sh
+-3
+$ ./smallest.sh 10 -4 25 -4 7  # reusable with arguments
+-4
+$ ./smallest.sh 1 two           # invalid-input check
+Error: all inputs must be integers.
+exit status: 2
+
+========== count_executable.sh: prepared fixture ==========
+$ cd /home/zok/linux_lab/test_count_exec && ls -l --group-directories-first
+total 16
+drwxr-xr-x 2 zok zok 4096 12月 25 16:20 folder_exec
+-rwxr-x--- 1 zok zok   31 12月 25 16:20 archive_tool
+-rw-r--r-- 1 zok zok   15 12月 25 16:20 readme.txt
+-rwxr-xr-x 1 zok zok   39 12月 25 16:20 run_me.sh
+$ /home/zok/linux_lab/count_executable.sh
+Total of 2 files executable
+$ cd /home/zok/linux_lab/test_count_empty && /home/zok/linux_lab/count_executable.sh
+Total of 0 files executable
+
+========== is_prime.sh: small primes, composites, and edge cases ==========
+$ ./is_prime.sh 0   -> 0 is not a prime!
+$ ./is_prime.sh 1   -> 1 is not a prime!
+$ ./is_prime.sh 2   -> 2 is a prime!
+$ ./is_prime.sh 3   -> 3 is a prime!
+$ ./is_prime.sh 4   -> 4 is not a prime!
+$ ./is_prime.sh 5   -> 5 is a prime!
+$ ./is_prime.sh 9   -> 9 is not a prime!
+$ ./is_prime.sh 17  -> 17 is a prime!
+$ ./is_prime.sh 25  -> 25 is not a prime!
+$ ./is_prime.sh 29  -> 29 is a prime!
+$ ./is_prime.sh 97  -> 97 is a prime!
+$ ./is_prime.sh 100 -> 100 is not a prime!
+$ ./is_prime.sh -7  -> -7 is not a prime!
+$ ./is_prime.sh 3.14          # non-integer check
+Error: input must be an integer.
+exit status: 2
+
+========== All test groups completed ==========

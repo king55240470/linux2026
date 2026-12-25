@@ -1,0 +1,86 @@
+
+========== Toolchain ==========
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+GNU Make 4.3
+
+========== Program 1: readfile (standard I/O text-file reader) ==========
+rm -f readfile.o readfile
+$ make
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c -o readfile.o readfile.c
+gcc readfile.o -o readfile
+CHECK: readfile.o exists after compilation
+CHECK: executable readfile was linked and is executable
+-rw-rw-r-- 1 zok zok   291 12月 25 16:23 Makefile
+-rwxrwxr-x 1 zok zok 16312 12月 25 16:23 readfile
+-rw-rw-r-- 1 zok zok   811 12月 25 16:23 readfile.c
+-rw-rw-r-- 1 zok zok  2704 12月 25 16:23 readfile.o
+-rw-rw-r-- 1 zok zok   144 12月 25 16:23 sample.txt
+$ ./readfile sample.txt
+实验三（1）标准 I/O 读取文本文件
+第一行：hello, njupt
+第二行：Makefile -> .o -> 可执行文件
+最后一行：end of file
+CHECK: displayed bytes are identical to sample.txt
+$ ./readfile missing.txt    # expected error path
+fopen: No such file or directory
+exit status: 1
+$ make clean
+rm -f readfile.o readfile
+CHECK: make clean removed the .o intermediate and executable
+
+========== Program 2: listdir (all names in the current directory) ==========
+rm -f listdir.o listdir
+$ make
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c -o listdir.o listdir.c
+gcc listdir.o -o listdir
+CHECK: listdir.o exists after compilation
+CHECK: executable listdir was linked and is executable
+-rwxrwxr-x 1 zok zok 16192 12月 25 16:23 listdir
+-rw-rw-r-- 1 zok zok   744 12月 25 16:23 listdir.c
+-rw-rw-r-- 1 zok zok  2344 12月 25 16:23 listdir.o
+-rw-rw-r-- 1 zok zok   287 12月 25 16:23 Makefile
+$ ls -la ../listdir_demo
+总计 28
+drwxrwxr-x 3 zok zok 4096 12月 25 16:23 .
+drwxrwxr-x 6 zok zok 4096 12月 25 16:23 ..
+-rw-rw-r-- 1 zok zok    6 12月 25 16:23 alpha.txt
+-rw-rw-r-- 1 zok zok    5 12月 25 16:23 beta.log
+drwxrwxr-x 2 zok zok 4096 12月 25 16:23 docs
+-rw-rw-r-- 1 zok zok   56 12月 25 16:23 .hidden
+-rw-rw-r-- 1 zok zok    5 12月 25 16:23 zeta.txt
+$ (cd ../listdir_demo && ../listdir/listdir)
+.hidden
+alpha.txt
+beta.log
+docs
+zeta.txt
+CHECK: includes the hidden entry, excludes . and .., and sorted output is complete
+$ make clean
+rm -f listdir.o listdir
+CHECK: make clean removed the .o intermediate and executable
+
+========== Program 3: changedir (change the process working directory) ==========
+rm -f changedir.o changedir
+$ make
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c -o changedir.o changedir.c
+gcc changedir.o -o changedir
+CHECK: changedir.o exists after compilation
+CHECK: executable changedir was linked and is executable
+-rwxrwxr-x 1 zok zok 16248 12月 25 16:23 changedir
+-rw-rw-r-- 1 zok zok   776 12月 25 16:23 changedir.c
+-rw-rw-r-- 1 zok zok  2728 12月 25 16:23 changedir.o
+-rw-rw-r-- 1 zok zok   295 12月 25 16:23 Makefile
+$ ./changedir demo_target
+Before chdir: /home/zok/linux_lab/exp3/changedir
+After chdir:  /home/zok/linux_lab/exp3/changedir/demo_target
+$ pwd    # the parent shell was not changed by the child process
+/home/zok/linux_lab/exp3/changedir
+$ ./changedir no_such_directory    # expected error path
+chdir: No such file or directory
+Before chdir: /home/zok/linux_lab/exp3/changedir
+exit status: 1
+$ make clean
+rm -f changedir.o changedir
+CHECK: make clean removed the .o intermediate and executable
+
+========== End of Experiment 3 tests ==========

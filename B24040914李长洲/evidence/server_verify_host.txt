@@ -1,0 +1,23 @@
+=== Windows 主机 -> Ubuntu 虚拟机连通性验证 ===
+目标 IP: 192.168.159.128
+
+[1] HTTP (Nginx, port 80)
+HTTP 200 OK; Server: nginx/1.18.0 (Ubuntu)
+Response body: <html><body>hello, njupt</body></html>
+
+[2] TCP ports on the VM (as seen from Windows)
+  TCP   22 (OpenSSH): OPEN
+  TCP   80 (Nginx HTTP): OPEN
+  TCP 3306 (MySQL): TimeoutError (timed out)
+  TCP 6379 (Redis): OPEN
+
+[3] Redis RESP protocol over TCP from Windows
+  PING without AUTH       -> -NOAUTH Authentication required. / 
+  AUTH 123456             -> +OK / 
+  PING after AUTH         -> +PONG / 
+  SET lab:from-windows    -> +OK / 
+  GET lab:from-windows    -> $18 / hello from Windows / 
+  DEL lab:from-windows    -> :1 / 
+
+说明: MySQL 按实验要求仅监听 127.0.0.1:3306，因此 Windows 侧 3306 为 CLOSED/FILTERED 是预期现象；
+      下面在虚拟机内用 myuser 客户端连接验证。

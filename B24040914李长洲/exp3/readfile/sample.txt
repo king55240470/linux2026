@@ -1,0 +1,4 @@
+实验三（1）标准 I/O 读取文本文件
+第一行：hello, njupt
+第二行：Makefile -> .o -> 可执行文件
+最后一行：end of file
