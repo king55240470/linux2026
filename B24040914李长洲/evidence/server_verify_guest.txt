@@ -1,0 +1,79 @@
+=== guest identity ===
+whoami: root
+hostname: zok-virtual-machine
+Ubuntu 22.04.4 LTS
+IPv4: 192.168.159.128
+
+=== installed versions ===
+mysql-server: 8.0.46-0ubuntu0.22.04.4
+nginx: 1.18.0-6ubuntu14.25
+openssh-server: 1:8.9p1-3ubuntu0.15
+redis-server: 5:6.0.16-1ubuntu1.2
+
+=== enabled / active ===
+ssh           enabled=enabled    active=active
+nginx         enabled=enabled    active=active
+mysql         enabled=enabled    active=active
+redis-server  enabled=enabled    active=active
+
+=== listening sockets ===
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1016,fd=3))                                                 
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=4170,fd=6),("nginx",pid=4169,fd=6),("nginx",pid=3699,fd=6))
+LISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=1079,fd=23))                                              
+LISTEN 0      511          0.0.0.0:6379       0.0.0.0:*    users:(("redis-server",pid=4160,fd=6))                                         
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=1016,fd=4))                                                 
+LISTEN 0      511             [::]:80            [::]:*    users:(("nginx",pid=4170,fd=7),("nginx",pid=4169,fd=7),("nginx",pid=3699,fd=7))
+
+=== OpenSSH ===
+port 22
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication yes
+host key: 256 SHA256:7rAHj3l0nw9M85pONL3IYCHZsImIDm0PsHKvPOezCI0
+remote login from Windows: already authenticated as zok via SSH key during this run
+
+=== Nginx ===
+nginx version: nginx/1.18.0 (Ubuntu)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+index.html: <html><body>hello, njupt</body></html>
+curl http://127.0.0.1/: <html><body>hello, njupt</body></html>
+
+=== MySQL ===
+client: mysql  Ver 8.0.46-0ubuntu0.22.04.4 for Linux on x86_64 ((Ubuntu))
+server_version	charset_server	collation_server
+8.0.46-0ubuntu0.22.04.4	utf8mb4	utf8mb4_0900_ai_ci
+user	host	plugin
+myuser	localhost	caching_sha2_password
+Grants for myuser@localhost
+GRANT USAGE ON *.* TO `myuser`@`localhost`
+GRANT ALL PRIVILEGES ON `mydb`.* TO `myuser`@`localhost`
+SCHEMA_NAME	DEFAULT_CHARACTER_SET_NAME	DEFAULT_COLLATION_NAME
+mydb	utf8mb4	utf8mb4_unicode_ci
+-- login as myuser over TCP 127.0.0.1 using course password --
+current_db	authenticated_user
+mydb	myuser@localhost
+id	message
+1	hello, njupt
+Tables_in_mydb
+lab_check
+-- wrong password must be rejected --
+rejected as expected: ERROR 1045 (28000): Access denied for user 'myuser'@'localhost' (using password: YES)
+
+=== Redis configuration and behavior ===
+config: bind 0.0.0.0;protected-mode yes;port 6379;requirepass 123456;
+PING without password: NOAUTH Authentication required.
+
+PING with AUTH: PONG
+GET lab:greeting: hello, redis
+DBSIZE: 1
+redis_version:6.0.16
+tcp_port:6379
+config_file:/etc/redis/redis.conf
+AUTH wrong password: Warning: AUTH failed
+NOAUTH Authentication required.
+
+
+SERVER_VERIFICATION_COMPLETE
