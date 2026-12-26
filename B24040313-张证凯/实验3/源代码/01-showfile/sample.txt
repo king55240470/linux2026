@@ -1,0 +1,3 @@
+Hello, Linux!
+This is a text file.
+C programming experiment 3.
