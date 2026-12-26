@@ -1,0 +1,52 @@
+$ gcc -Wall -Wextra src/sigint_demo.c -o build/sigint_demo
+
+$ stdbuf -oL ./build/sigint_demo &
+
+$ kill -INT 39831
+PID=39831，按 Ctrl+C 测试优雅退出...
+工作中... 1
+收到退出信号，清理资源后退出。
+
+$ gcc -Wall -Wextra src/pipe_demo.c -o build/pipe_demo
+
+$ stdbuf -oL ./build/pipe_demo
+子进程收到: hello from parent
+
+$ gcc -Wall -Wextra src/shm_demo.c -o build/shm_demo -pthread
+
+$ stdbuf -oL ./build/shm_demo
+子进程读到: shared memory message
+
+$ gcc -Wall -Wextra src/Multithread_demo.c -o build/Multithread_demo -pthread
+
+$ ./build/Multithread_demo
+thread 1 done, counter=3204072
+thread 2 done, counter=3665098
+thread 3 done, counter=3895674
+thread 0 done, counter=4000000
+final counter = 4000000 (expected 4000000)
+
+$ gcc -Wall -Wextra src/tcp_demo.c -o build/tcp_demo
+
+服务器地址 127.0.0.1:8888
+客户端发送 hello from lab 06，收到回显后输入 quit
+=================================
+        TCP 通信演示程序
+=================================
+请选择工作模式：
+  1. 服务器 (Server)
+  2. 客户机 (Client)
+请输入选择 [默认 1]: 请输入 IP 地址 [默认 127.0.0.1]: 请输入端口 [默认 8888]: [服务器] 监听 127.0.0.1:8888，等待客户端连接...
+[服务器] 客户端已连接: 127.0.0.1:41108
+[服务器] 收到: hello from lab 06
+[服务器] 客户端断开连接
+=================================
+        TCP 通信演示程序
+=================================
+请选择工作模式：
+  1. 服务器 (Server)
+  2. 客户机 (Client)
+请输入选择 [默认 1]: 请输入 IP 地址 [默认 127.0.0.1]: 请输入端口 [默认 8888]: [客户机] 已连接服务器 127.0.0.1:8888
+[客户机] 输入消息发送，输入 quit 退出
+> [客户机] 收到回显: hello from lab 06
+>
