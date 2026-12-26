@@ -1,0 +1,40 @@
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c show.c -o show.o
+gcc  show.o -o show
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c list.c -o list.o
+gcc  list.o -o list
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -c change.c -o change.o
+gcc  change.o -o change
+B24040417 谷天锐
+hello world
+.
+..
+.hidden
+Makefile
+change
+change.c
+change.o
+list
+list.c
+list.o
+sample.txt
+show
+show.c
+show.o
+before: /tmp/tmp.O2KWNWnVb0/exp3
+after: /tmp/tmp.O2KWNWnVb0/exp3/sub
+/tmp/tmp.O2KWNWnVb0/exp3
+missing: No such file or directory
+before: /tmp/tmp.O2KWNWnVb0/exp3
+missing: No such file or directory
+rm -f show.o list.o change.o
+Makefile
+change
+change.c
+list
+list.c
+sample.txt
+show
+show.c
+sub
+rm -f show.o list.o change.o
+rm -f show list change

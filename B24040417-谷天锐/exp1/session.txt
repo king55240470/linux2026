@@ -1,0 +1,126 @@
+B24040417  谷天锐
+pwd
+/home/lab
+cd ~
+mkdir 0417
+cd 0417
+mkdir cs
+ls
+cs
+rmdir cs
+ls
+B24040417  谷天锐
+cd ~
+touch 谷天锐.txt
+ls
+0417
+谷天锐.txt
+echo "hello world" > 0417.txt
+cat 0417.txt
+hello world
+cp 谷天锐.txt 0417_copy.txt
+mv 谷天锐.txt 0417_newname.txt
+ls
+0417
+0417.txt
+0417_copy.txt
+0417_newname.txt
+whoami
+lab
+B24040417  谷天锐
+groupadd student
+whoami
+root
+adduser --allow-bad-names --disabled-password --gecos '' NY0417
+info: Allowing use of questionable username.
+info: Adding user `NY0417' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `NY0417' (1002) ...
+info: Adding new user `NY0417' (1002) with group `NY0417 (1002)' ...
+info: Creating home directory `/home/NY0417' ...
+info: Copying files from `/etc/skel' ...
+info: Adding new user `NY0417' to supplemental / extra groups `users' ...
+info: Adding user `NY0417' to group `users' ...
+usermod -g student NY0417
+id NY0417
+uid=1002(NY0417) gid=1001(student) groups=1001(student),100(users)
+B24040417  谷天锐
+whoami
+NY0417
+cd ~
+touch NY0417.txt
+ls -l
+total 0
+-rw-r--r-- 1 NY0417 student 0 Dec 26 17:11 NY0417.txt
+touch demo
+ls -l demo
+-rw-r--r-- 1 NY0417 student 0 Dec 26 17:11 demo
+chmod 777 demo
+ls -l demo
+-rwxrwxrwx 1 NY0417 student 0 Dec 26 17:11 demo
+chmod a-x demo
+ls -l demo
+-rw-rw-rw- 1 NY0417 student 0 Dec 26 17:11 demo
+chmod go-w demo
+ls -l demo
+-rw-r--r-- 1 NY0417 student 0 Dec 26 17:11 demo
+chmod g+w demo
+ls -l demo
+-rw-rw-r-- 1 NY0417 student 0 Dec 26 17:11 demo
+chmod a= demo
+ls -l demo
+---------- 1 NY0417 student 0 Dec 26 17:11 demo
+chmod +t demo
+ls -l demo
+---------T 1 NY0417 student 0 Dec 26 17:11 demo
+chmod u+s demo
+ls -l demo
+---S-----T 1 NY0417 student 0 Dec 26 17:11 demo
+chmod u+rx demo
+ls -l demo
+-r-s-----T 1 NY0417 student 0 Dec 26 17:11 demo
+chmod g+rws demo
+ls -l demo
+-r-srwS--T 1 NY0417 student 0 Dec 26 17:11 demo
+B24040417  谷天锐
+mkdir others
+cd others
+touch one two
+cd ..
+tar -czvf backup.tar.gz others
+others/
+others/one
+others/two
+ls -l
+total 8
+-rw-r--r-- 1 NY0417 student    0 Dec 26 17:11 NY0417.txt
+-rw-r--r-- 1 NY0417 student  161 Dec 26 17:11 backup.tar.gz
+-r-srwS--T 1 NY0417 student    0 Dec 26 17:11 demo
+drwxr-xr-x 2 NY0417 student 4096 Dec 26 17:11 others
+tar -xzvf backup.tar.gz
+others/
+others/one
+others/two
+ls -l
+total 8
+-rw-r--r-- 1 NY0417 student    0 Dec 26 17:11 NY0417.txt
+-rw-r--r-- 1 NY0417 student  161 Dec 26 17:11 backup.tar.gz
+-r-srwS--T 1 NY0417 student    0 Dec 26 17:11 demo
+drwxr-xr-x 2 NY0417 student 4096 Dec 26 17:11 others
+cat > textfile <<'TXT'
+no, I study in njupt.
+this line ends with 00
+this line ends with .00
+I am 25 years old.
+He is 15. It is 16.00
+wy is the short of my name.
+TXT
+grep '^n' textfile
+no, I study in njupt.
+grep '\.00$' textfile
+this line ends with .00
+He is 15. It is 16.00
+grep '5\..' textfile
+He is 15. It is 16.00
+grep '^[wy]' textfile
+wy is the short of my name.

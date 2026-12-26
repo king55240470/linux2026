@@ -1,0 +1,34 @@
+
+I am global varible
+welcome to use local variable
+I am global varible
+a b
+*
+a b
+*
+$var3
+total 0
+-rw-r--r-- 1 [user] [group] 0 Dec 27 01:10 a
+-rw-r--r-- 1 [user] [group] 0 Dec 27 01:10 b
+a
+b
+Good morning !!
+Enter the first integer:
+Enter the second integer:
+4 is less than 7
+Enter the first integer:
+Enter the second integer:
+8 is greater than 2
+Enter the first integer:
+Enter the second integer:
+3 is equal to 3
+-3
+15000
+Total of 2 files executable
+-3 is not a prime!
+0 is not a prime!
+1 is not a prime!
+2 is a prime!
+9 is not a prime!
+17 is a prime!
+49 is not a prime!
