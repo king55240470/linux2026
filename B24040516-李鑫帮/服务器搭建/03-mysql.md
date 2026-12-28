@@ -37,6 +37,8 @@ snap install dbeaver-ce --classic
 
 使用 `myuser` / `111111` 连接 `localhost`，可以看到 `mydb` 数据库，验证用户和授权生效。
 
+本机实际安装版本为 MySQL 8.4.13；除 `myuser@localhost` 外，还创建了 `myuser@'%'`，并将 `bind-address` 与 `mysqlx-bind-address` 设为 `0.0.0.0`，以允许 Windows 端的客户端连接。
+
 ## 远程访问（可选）
 
 若希望 Windows 上的客户端直接连接：
@@ -56,5 +58,6 @@ systemctl restart mysql
 ## 验证
 
 - `systemctl status mysql` 显示运行中；
-- `mysql -u myuser -p111111 -e "SHOW DATABASES;"` 能看到 `mydb`；
-- `SELECT user,host FROM mysql.user;` 能看到 `myuser@localhost`。
+- `mysql -u myuser -p111111 -D mydb -e "SELECT VERSION(), CURRENT_USER(); SHOW DATABASES;"` 能看到版本、`myuser@localhost` 和 `mydb`；
+- `SELECT user,host FROM mysql.user;` 能看到 `myuser@localhost` 与 `myuser@%`；
+- 本机实际验证：从 Windows 使用 Python 的 PyMySQL 以 `myuser` 连接 3306 端口，查询返回 `8.4.13-0ubuntu0.26.04.1`、`myuser@%`、`mydb`。

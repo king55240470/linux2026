@@ -37,6 +37,7 @@ OK
 - `systemctl status redis-server` 应为 active (running)；
 - RedisInsight 连接后能执行 set/get 等命令；
 - 如从 Windows 访问，需开放 6379 端口：`sudo ufw allow 6379`；同时注意 `bind 0.0.0.0` 和强密码的安全性，实验环境中使用 `123456`，实际生产应使用更复杂密码。
+- 本机实际配置：Redis 8.0.5，`bind 0.0.0.0`、`protected-mode no`、`requirepass 123456`；从 Windows 使用 redis-py 连接 6379 端口，`PING` 返回 True，`GET oslab` 返回 `njupt`。
 
 ## 说明
 

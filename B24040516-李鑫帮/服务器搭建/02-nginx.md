@@ -12,7 +12,7 @@ sudo apt install nginx -y
 ifconfig
 ```
 
-在 Windows 浏览器的地址栏输入 `http://192.168.149.128`，看到 “Welcome to nginx!” 页面，说明 nginx 已启动并监听 80 端口。
+在 Windows 浏览器的地址栏输入 `http://192.168.111.128`，看到 “Welcome to nginx!” 页面，说明 nginx 已启动并监听 80 端口。
 
 ```bash
 # 3. 修改默认首页
@@ -31,7 +31,8 @@ EOF
 
 - `systemctl status nginx` 显示 active (running)；
 - 浏览器刷新后显示 `hello, njupt`；
-- 在虚拟机内用 curl 也可验证：`curl http://localhost`。
+- 在虚拟机内用 `wget -qO- http://localhost`（或安装 curl 后用 `curl http://localhost`）也可验证。
+- 本机实际验证：Windows 访问 `http://192.168.111.128/` 返回 HTTP 200，页面包含 `hello, njupt`。
 
 ## 说明
 
