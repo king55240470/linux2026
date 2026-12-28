@@ -1,0 +1,7 @@
+Linux Experiment 3 -- C Programming and make
+--------------------------------------------
+1. catfile   : display the content of a text file
+2. listdir   : list all file names in the current directory
+3. changedir : change the working directory of the process
+
+姓名: ZhangLuolin   学号: B24040613
