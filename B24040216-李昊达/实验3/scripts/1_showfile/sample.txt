@@ -1,0 +1,4 @@
+Linux Programming Experiment 3
+Name: Li Haoda    ID: 0216
+Hello, world!
+This is a sample text file for showfile.
