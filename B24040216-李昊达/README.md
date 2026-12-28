@@ -18,12 +18,14 @@ Linux 操作系统课程（linux2026）个人作业目录。
 | [nginx](nginx/web服务器nginx.md) | Nginx 安装、个人主页部署、8080 虚拟主机、访问控制与 gzip 压缩 |
 | [openssh](openssh/openssh服务器.md) | OpenSSH 服务检查、PuTTY/命令行登录、密钥登录与 sshd 安全加固 |
 | [redis](redis/redis服务器.md) | Redis 安装、密码认证、键值读写、远程连接与 RedisInsight 连接参数 |
+| [服务器搭建报告.pdf](服务器搭建报告.pdf) | MySQL / Nginx / OpenSSH / Redis 四个模块的汇总报告（23 页，含封面、目录、截图与验证输出） |
 
 ## 运行方式
 
 - 实验一、实验二的脚本（`scripts/`）建议在 Ubuntu 或 Git Bash 中执行 `bash run_all.sh`。
 - 实验三的三个子目录均带有 `Makefile`，进入目录后执行 `make` 编译，`make cleanobj` 只清理 `.o`，`make clean` 同时清理可执行文件。
 - `mysql` / `nginx` / `openssh` / `redis` 四个目录中的 `selftest.sh` 需在 Ubuntu 虚拟机中运行（需要已按对应文档完成服务安装与配置）。
+- 四个服务器模块另有一份合并排版的 PDF 报告：[`服务器搭建报告.pdf`](服务器搭建报告.pdf)，内容与四份 Markdown 文档一致，按 MySQL → Nginx → OpenSSH → Redis 顺序编排。
 
 ## 说明
 
